@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Book Appointment | Happy Paws</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="pet.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <h2 class="logo">
+        <img src="whitepaws.jpg" alt="Happy Paws Logo">
+        Happy Paws
+    </h2>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="service.html">Services</a>
+        <a href="booking.html">Booking</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- BOOKING SECTION -->
+<section class="booking-section">
+    <h2>Book an Appointment</h2>
+
+    <form id="bookingForm" class="booking-form" onsubmit="confirmBooking(); return false;">
+        <input type="text" id="petName" placeholder="Pet Name" required>
+        <input type="text" id="petType" placeholder="Pet Type (Dog / Cat)" required>
+
+        <select id="service" required>
+            <option value="">Service Required</option>
+            <option>Grooming</option>
+            <option>Vet Consultation</option>
+            <option>Pet Boarding</option>
+        </select>
+
+        <input type="date" id="date" required>
+        <input type="time" id="time" required>
+
+        <button type="submit" class="confirm-btn">Confirm Booking</button>
+    </form>
+
+    <a href="index.html" class="back-btn">← Back to Home</a>
+</section>
+
+<!-- TABLE -->
+<section class="table-section" id="tableSection">
+    <h2>Appointment Details</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Pet Name</th>
+                <th>Pet Type</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody id="appointmentTable"></tbody>
+    </table>
+</section>
+
+<script>
+function confirmBooking() {
+    const petName = document.getElementById("petName").value;
+    const petType = document.getElementById("petType").value;
+    const service = document.getElementById("service").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    alert("✅ Appointment booked successfully!");
+
+    document.getElementById("tableSection").style.display = "block";
+
+    const table = document.getElementById("appointmentTable");
+    const row = table.insertRow();
+
+    row.insertCell(0).innerText = petName;
+    row.insertCell(1).innerText = petType;
+    row.insertCell(2).innerText = service;
+    row.insertCell(3).innerText = date;
+    row.insertCell(4).innerText = time;
+
+    document.getElementById("bookingForm").reset();
+}
+</script>
+
+</body>
+</html>
